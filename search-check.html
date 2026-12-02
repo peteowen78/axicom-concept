@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Axicom: can people find you online? (website check)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#F4F6F3; --card:#FFFFFF; --ink:#17201B; --soft:#55615A; --line:#DCE2DD;
+    --good:#1F6B45; --good-bg:#E3F0E8; --fix:#B4381B; --fix-bg:#F8E6E0; --r:10px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--ink);font:400 18px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+  a{color:inherit}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  .bar{background:var(--ink);color:#fff;font-size:14px;padding:10px 0}
+  .bar .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}
+  header{padding:64px 0 40px}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:0 0 20px;max-width:15ch}
+  .lede{font-size:21px;color:var(--soft);max-width:56ch;margin:0}
+  .score{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 32px;margin:8px 0 56px}
+  .score b{font-size:76px;line-height:1;font-weight:800;letter-spacing:-.04em}
+  .score b span{color:var(--soft);font-size:34px;letter-spacing:0}
+  .score p{margin:0;max-width:44ch}
+  h2{font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:0 0 8px}
+  .sub{color:var(--soft);margin:0 0 28px;max-width:60ch}
+  .big{background:var(--ink);color:#fff;border-radius:var(--r);padding:36px 36px 32px;margin:0 0 56px}
+  .big h2{font-size:34px;max-width:20ch;margin-bottom:16px}
+  .big p{max-width:58ch;margin:0 0 14px;color:#E4EAE6}
+  .big p:last-child{margin-bottom:0}
+  .big strong{color:#fff}
+  .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  .tag.fix{background:var(--fix-bg);color:var(--fix)}
+  .tag.good{background:var(--good-bg);color:var(--good)}
+  .big .tag{background:#fff;color:var(--fix)}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 30px;margin:0 0 16px}
+  .item h3{font-size:22px;line-height:1.25;margin:0 0 8px}
+  .item p{margin:0 0 10px;max-width:62ch}
+  .item p:last-child{margin-bottom:0}
+  .item .how{color:var(--good);font-weight:500}
+  .goods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 56px}
+  .goods .item{margin:0}
+  .goods h3{font-size:19px}
+  .goods p{font-size:16px;color:var(--soft)}
+  section{margin:0 0 56px}
+  .next{border-top:2px solid var(--ink);padding-top:28px}
+  .next p{max-width:60ch}
+  footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:15px;color:var(--soft)}
+  footer p{margin:0 0 8px;max-width:70ch}
+  @media (max-width:700px){
+    body{font-size:17px}
+    header{padding:40px 0 28px}
+    .score{grid-template-columns:1fr;gap:10px;padding:24px}
+    .big{padding:28px 24px}
+    .item{padding:22px 22px}
+    .goods{grid-template-columns:1fr}
+  }
+  .pod{height:13px;width:auto;vertical-align:-1px;margin-right:9px}
+  .by{display:inline-flex;align-items:center}
+  footer .pod{height:15px;color:var(--ink)}
+  footer .by{display:inline}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:var(--r);padding:13px 22px;margin-top:6px}
+  .btn:hover{background:#2B3A32}
+  .bar a{text-decoration:none}
+  .bar a:hover{text-decoration:underline}
+  .ai{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px 32px 24px}
+  .airows{display:grid;gap:0;margin:0 0 18px}
+  .airow{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+  .airow .tag{justify-self:start;align-self:start;margin:2px 0 0;line-height:1.5}
+  .airow h3{font-size:18px;margin:0 0 4px}
+  .airow p{margin:0;font-size:16px;color:var(--soft);max-width:60ch}
+  .aisub{font-size:15px;color:var(--soft);max-width:62ch;margin:0 0 10px}
+  @media (max-width:700px){.ai{padding:24px 20px 16px}.airow{grid-template-columns:1fr;gap:6px}}
+  @media (min-width:701px){.goods.two{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap"><a class="by" href="index.html"><svg class="pod" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg>Prepared for you by Pete Owen Design</a><span>Website check, 2 December 2026</span></div></div>
+
+<div class="wrap">
+
+<header>
+  <h1>How does axicom.com look to a first-time visitor?</h1>
+  <p class="lede">We looked at your website the way a search engine and a new prospect do. Here is what we found, in plain English.</p>
+</header>
+
+<div class="score">
+  <b>7<span> of 10</span></b>
+  <p><strong>Your site passes 7 of the 10 basic checks.</strong> The foundations are sound. The gaps are in the details, and one of them changes what a visitor actually sees.</p>
+</div>
+
+<div class="big">
+  <span class="tag">The one that matters most</span>
+  <h2>Say no to cookies and most of your pictures disappear.</h2>
+  <p>When we chose <strong>"Reject All Cookies"</strong> on your banner, the client logos on your case studies, the sector icons, the award logos and several photographs did not load. In their place the page showed empty boxes and stray labels such as "little-logo" and "image".</p>
+  <p>The pictures are being treated as if they were tracking cookies, so they are held back until a visitor accepts. This is most likely a setting in the cookie tool rather than anything deliberate. We did not test what a visitor sees after accepting.</p>
+  <p>The people most likely to refuse cookies are the privacy-minded technology people you want as clients. They are seeing the least finished version of your site.</p>
+</div>
+
+<section>
+  <h2>Four smaller things to fix</h2>
+  <p class="sub">None of these is hard. For an agency that tells technology stories, they are the kind of detail a prospect notices.</p>
+
+  <div class="item">
+    <span class="tag fix">To fix</span>
+    <h3>Your case studies have copied web addresses</h3>
+    <p>The Ford story lives at an address ending “bringing-sustainable-phone-ownership-to-the-masses-copy-2-copy-3”. Eight of the nine case studies carry a version of the first one’s address, left over from duplicating the page. It shows in the address bar, in shared links and in search results.</p>
+    <p class="how">A new site would give every story its own address: your name, the client, the result.</p>
+  </div>
+
+
+  <div class="item">
+    <span class="tag fix">To fix</span>
+    <h3>Shared links show no picture</h3>
+    <p>When someone posts your link on LinkedIn or sends it in a message, a title and a line of text appear, but no image. For a communications agency, the share is part of the first impression.</p>
+    <p class="how">A new site would attach a designed image to every page and every case study.</p>
+  </div>
+
+
+  <div class="item">
+    <span class="tag fix">To fix</span>
+    <h3>The main pages have no main heading</h3>
+    <p>Search engines read a page’s main heading to work out what it is about. Your home page, About Us, Our Work, Our Culture and Contact pages do not have one. “Futurists not followers” is marked as a secondary heading, and it does not say what you do.</p>
+    <p class="how">A new site would keep the strapline and add a clear main heading on every page, starting with what you are: the earned first, global tech communications agency.</p>
+  </div>
+
+
+  <div class="item">
+    <span class="tag fix">To fix</span>
+    <h3>The picture descriptions are placeholders</h3>
+    <p>Every picture has a written description, which is good, but the words are fillers: “image”, “little-logo”, “tape”, “icons”. These are read aloud to visitors who cannot see the screen, and they are what shows when a picture fails to load.</p>
+    <p class="how">A new site would describe each picture properly: the client, the campaign, the award.</p>
+  </div>
+
+</section>
+
+<section>
+  <h2>Small things we noticed</h2>
+  <p class="sub">Not part of the score, but easy to put right.</p>
+  <div class="goods two">
+    <div class="item"><h3>The footer says 2024</h3><p>It reads “© Axicom 2024”, and the work section was last updated in June 2024.</p></div>
+    <div class="item"><h3>Thirteen offices or fourteen?</h3><p>The moving list on the home page shows thirteen cities. The contact page lists fourteen; Chicago is the one missing.</p></div>
+    <div class="item"><h3>One link in Portuguese</h3><p>The footer of the English site includes “Relatório De Transparência Salarial”.</p></div>
+    <div class="item"><h3>No phone number or email</h3><p>We could not find either anywhere on the site. The form is the only way in.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What is already working</h2>
+  <p class="sub">Seven things your current site gets right.</p>
+  <div class="goods">
+    <div class="item"><span class="tag good">Working</span><h3>Open to search engines</h3><p>Nothing stops your pages being listed.</p></div>
+    <div class="item"><span class="tag good">Working</span><h3>A clear page title</h3><p>Your name and your strapline.</p></div>
+    <div class="item"><span class="tag good">Working</span><h3>A description for search results</h3><p>One good sentence that says exactly what you are.</p></div>
+    <div class="item"><span class="tag good">Working</span><h3>A fact sheet for Google</h3><p>The site tells search engines it is an organisation called Axicom, with its logo.</p></div>
+    <div class="item"><span class="tag good">Working</span><h3>Your own address and a site map</h3><p>axicom.com, with a map of the site for search engines to follow.</p></div>
+    <div class="item"><span class="tag good">Working</span><h3>Quick and secure</h3><p>The page answered in about a tenth of a second, over a secure connection.</p></div>
+    <div class="item"><span class="tag good">Working</span><h3>Set up for phones</h3><p>The page is told to fit a phone screen.</p></div>
+  </div>
+</section>
+
+<section class="ai">
+  <h2>Can AI assistants find you?</h2>
+  <p class="sub">More people now ask ChatGPT, Claude or Google’s AI answers instead of searching. These tools read your website too. We checked four things they rely on. <strong>Your site passes 2 of 4.</strong></p>
+  <div class="airows">
+    <div class="airow"><span class="tag good">Working</span><div><h3>AI assistants are allowed in</h3><p>Nothing on the site turns them away.</p></div></div>
+    <div class="airow"><span class="tag good">Working</span><div><h3>The words can be read without running the page</h3><p>Your strapline, what you do, your offices and your case study titles are all there in plain text.</p></div></div>
+    <div class="airow no"><span class="tag fix">To fix</span><div><h3>Your phone number and address are written out</h3><p>The home page has neither. The office addresses are on the contact page only, and there is no phone number anywhere we looked.</p></div></div>
+    <div class="airow no"><span class="tag fix">To fix</span><div><h3>A summary file for AI tools</h3><p>There is none. It is a newer idea: a short plain-text summary of who you are, what you do and where, written for AI tools.</p></div></div>
+  </div>
+  <p class="aisub">Nobody can make an AI recommend a business, and anyone who offers to is selling nothing. What a website can do is let these tools reach it, read it and get your facts right.</p>
+</section>
+
+<section class="next">
+  <h2>What we would do</h2>
+  <p>Your site is technically sound and your brand is strong. The case for a new one is about what a visitor sees and feels: every picture loading for every visitor, the work and its results up front, and a site that moves like the futurists you say you are.</p>
+  <p>We have sketched some ideas for what that site could look like, all in your existing logo, colours and voice.</p>
+  <p><a class="btn" href="index.html#designs">See the design ideas</a></p>
+</section>
+
+</div>
+
+<footer><div class="wrap">
+  <p><span class="by"><svg class="pod" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg>Prepared by Pete Owen Design</span> from what your website shows publicly. Nothing was changed on your site and no login was used.</p>
+  <p>How we checked: on 2 December 2026 we opened your home page, About Us, Our Work, Our Culture, Contact and one case study in a desktop browser, and read what the home page sends to a search engine. We did not view the site on a phone, measure loading speed in detail, or see your cookie tool’s settings or Google’s own records for your site.</p>
+</div></footer>
+
+</body>
+</html>

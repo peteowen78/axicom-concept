@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Axicom: Hindsight / Foresight (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Lexend+Exa:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Axicom's own kit: black, white, mint, the A mark's blue and violet. Termina and Freight Sans are used if installed; the Google faces stand in. */
+  :root{--black:#000;--white:#fff;--mint:#00F5BA;--blue:#1440E0;--violet:#7847F5;--grey:#EEEEEE;--mid:#8a8a8a;
+    --disp:"Termina",termina,"Lexend Exa",sans-serif;--text:"Freight Sans Pro",freight-sans-pro,"Figtree",system-ui,sans-serif;
+    --s:48vh; /* the lean of the A mark: 48 across for every 100 up */
+    --pad:clamp(20px,4vw,56px)}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--black);color:var(--white);font:400 18px/1.5 var(--text);overflow-x:clip}
+  a{color:inherit}
+  img,video{display:block;max-width:100%}
+  h1,h2,h3,p{margin:0}
+  .disp{font-family:var(--disp);text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
+  .lt{font-weight:300}.bd{font-weight:800}
+  .eyebrow{font:400 13px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.12em}
+  .mint{color:var(--mint)}
+
+  /* header */
+  .top{position:fixed;inset:0 0 auto 0;z-index:50;transition:transform .5s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);mix-blend-mode:difference}
+  .top.away{transform:translateY(-110%)}
+  .top img{height:18px;width:auto}
+  .top nav{display:flex;gap:28px;font:400 12px/1 var(--disp);text-transform:uppercase;letter-spacing:.1em}
+  .top nav a{text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+  .top nav a:hover{background-size:100% 1px}
+  @media (max-width:760px){.top nav a:not(.keep){display:none}}
+
+  /* 1. hero: pinned, the film, then the slanted wipe */
+  .hero{height:260vh;position:relative}
+  .hero .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1 + var(--p,0)*.12));opacity:.8}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 40%,rgba(0,0,0,.75))}
+  .hero .words{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,7vh,80px)}
+  .hero .big{font-size:clamp(30px,7.6vw,150px);white-space:nowrap}
+  .hero .big span{display:block;will-change:transform}
+  .hero .l1{transform:translateX(calc(var(--p,0)*-34vw))}
+  .hero .l2{transform:translateX(calc(var(--p,0)*34vw))}
+  .hero h1{font:400 clamp(17px,1.6vw,22px)/1.4 var(--text);max-width:34ch;margin-top:clamp(18px,3vh,32px)}
+  .hero h1 b{font-weight:700}
+  .hero .tri{margin-top:22px;font-size:clamp(13px,1.5vw,20px);font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em}
+  .hero .cue{position:absolute;right:var(--pad);bottom:clamp(28px,7vh,80px);font:400 11px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;opacity:calc(1 - var(--p,0)*6)}
+  .hero .cue i{display:block;width:1px;height:44px;background:linear-gradient(var(--mint),transparent)}
+  @media (max-width:760px){.hero .cue{display:none}}
+  .wipe{--q:clamp(0,calc((var(--p,0) - .18)/.62),1);--x:calc((1 - var(--q))*(100vw + var(--s)) - var(--s));position:absolute;inset:0}
+  .wipe.edge{--q:clamp(0,calc((var(--p,0) - .12)/.62),1);background:var(--mint);clip-path:polygon(calc(var(--x) + var(--s)) 0,100% 0,100% 100%,var(--x) 100%)}
+  .wipe.sheet{background:var(--grey);color:var(--black);clip-path:polygon(calc(var(--x) + var(--s)) 0,100% 0,100% 100%,var(--x) 100%);display:grid;align-content:center;padding:0 var(--pad)}
+  .sheet p{font:300 clamp(28px,5.4vw,96px)/1.02 var(--disp);letter-spacing:-.02em;max-width:16ch}
+  .sheet p b{font-weight:800;display:block}
+  .sheet small{display:block;margin-top:28px;font:400 clamp(16px,1.5vw,21px)/1.45 var(--text);max-width:40ch}
+
+  /* 2. hindsight / foresight line */
+  .line{background:var(--grey);color:var(--black);padding:clamp(70px,14vh,160px) var(--pad)}
+  .line h2{font:300 clamp(24px,4vw,64px)/1.08 var(--disp);letter-spacing:-.02em;max-width:22ch}
+  .line h2 b{font-weight:800}
+  .rule{position:relative;height:2px;background:rgba(0,0,0,.14);margin:clamp(60px,10vh,110px) 0 18px}
+  .rule::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*125%);max-width:100%;background:var(--black)}
+  .rule i{position:absolute;top:-34px;left:min(calc(var(--p,0)*125%),100%);width:34px;height:34px;margin-left:-17px;background:var(--blue);-webkit-mask:url(files/a-mark-white.png) center/contain no-repeat;mask:url(files/a-mark-white.png) center/contain no-repeat}
+  .ticks{display:flex;justify-content:space-between;font:400 12px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.1em}
+  .ticks span:nth-child(2){text-align:center}.ticks span:last-child{text-align:right}
+  .ticks b{display:block;font-weight:800;font-size:clamp(18px,2.4vw,34px);letter-spacing:-.01em;margin-bottom:4px}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(50px,9vh,100px)}
+  .trio h3{font:800 15px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.04em;padding-top:16px;border-top:2px solid var(--black);margin-bottom:10px}
+  .trio p{max-width:36ch}
+  @media (max-width:760px){.trio{grid-template-columns:1fr}}
+
+  /* 3. work: one pinned stage, each story wipes over the last on the same lean */
+  .work{height:520vh;position:relative}
+  .work .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+  .case{position:absolute;inset:0;--q:clamp(0,calc(var(--p,0)*4.4 - (var(--i) - 1)),1);--x:calc((1 - var(--q))*(100vw + var(--s)) - var(--s));clip-path:polygon(calc(var(--x) + var(--s)) 0,100% 0,100% 100%,var(--x) 100%)}
+  .case:first-child{clip-path:none}
+  .case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.16 - var(--q)*.16))}
+  .case::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 35%,rgba(0,0,0,.86))}
+  .case .txt{opacity:clamp(0,calc((var(--q) - .55)/.4),1);position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(32px,8vh,90px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+  .case .who{font:400 13px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.12em;display:flex;gap:12px;align-items:center;margin-bottom:16px}
+  .case .who::before{content:"";width:30px;height:4px;background:var(--mint)}
+  .case h3{font:700 clamp(26px,4.6vw,78px)/1.02 var(--disp);letter-spacing:-.02em;max-width:17ch}
+  .case .go{font:400 12px/1 var(--disp);text-transform:uppercase;letter-spacing:.1em;text-decoration:none;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:14px 20px;white-space:nowrap;transition:background .3s,color .3s}
+  .case .go:hover{background:var(--mint);border-color:var(--mint);color:#000}
+  .nums{display:flex;gap:clamp(18px,4vw,60px);margin-top:26px;flex-wrap:wrap}
+  .nums div{font:400 15px/1.3 var(--text);max-width:19ch}
+  .nums b{display:block;font:800 clamp(26px,3.6vw,56px)/1 var(--disp);color:var(--mint);margin-bottom:6px}
+  .work .count{position:absolute;z-index:5;top:84px;left:var(--pad);font:400 12px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase}
+  .work .bar{position:absolute;z-index:5;top:84px;right:var(--pad);width:min(180px,30vw);height:2px;background:rgba(255,255,255,.25)}
+  .work .bar::after{content:"";position:absolute;inset:0;background:var(--mint);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+  @media (max-width:760px){.case .txt{grid-template-columns:1fr}.case .go{justify-self:start}}
+
+  /* 4. services: their own slash list, lit as you pass */
+  .serv{padding:clamp(90px,16vh,190px) var(--pad);background:#000}
+  .serv .eyebrow{color:var(--mint);margin-bottom:34px}
+  .serv ul{list-style:none;margin:0;padding:0;font:700 clamp(22px,4.3vw,70px)/1.12 var(--disp);text-transform:uppercase;letter-spacing:-.02em}
+  .serv li{display:inline;--o:clamp(.22,calc(var(--p,0)*18 - 4.2 - var(--i)*.75),1);color:rgba(255,255,255,var(--o))}
+  .serv li::after{content:" / ";color:var(--mint);font-weight:300;opacity:var(--o)}
+  .serv li:last-child::after{content:""}
+  .sectors{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(44px,8vh,80px)}
+  .sectors span{font:400 12px/1 var(--disp);text-transform:uppercase;letter-spacing:.1em;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:12px 18px}
+
+  /* 5. offices: the ticker, moved by the scroll instead of a timer */
+  .cities{background:var(--grey);color:#000;padding:clamp(70px,12vh,130px) 0;overflow:hidden}
+  .cities .eyebrow{padding:0 var(--pad);margin-bottom:26px}
+  .cities .row{display:flex;gap:.5em;white-space:nowrap;font:300 clamp(34px,7vw,120px)/1.05 var(--disp);text-transform:uppercase;letter-spacing:-.02em;will-change:transform}
+  .cities .r1{transform:translateX(calc(4vw - var(--p,0)*150vw))}
+  .cities .r2{transform:translateX(calc(-160vw + var(--p,0)*150vw));font-weight:800}
+  .cities .row span{display:inline-flex;align-items:center;gap:.5em}
+  .cities .row span::after{content:"";width:.5em;height:.5em;background:var(--violet);-webkit-mask:url(files/a-mark-white.png) center/contain no-repeat;mask:url(files/a-mark-white.png) center/contain no-repeat}
+  .cities p{padding:0 var(--pad);margin-top:30px;max-width:52ch}
+
+  /* 6. contact */
+  .cta{padding:clamp(100px,18vh,220px) var(--pad) clamp(70px,10vh,120px);background:#000;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;right:-6vw;top:8%;width:min(52vw,640px);aspect-ratio:239/219;background:linear-gradient(120deg,var(--blue),var(--violet));opacity:.9;-webkit-mask:url(files/a-mark-white.png) center/contain no-repeat;mask:url(files/a-mark-white.png) center/contain no-repeat;transform:translateY(calc((.5 - var(--p,.5))*120px))}
+  .cta h2{position:relative;font:300 clamp(30px,6.4vw,110px)/1 var(--disp);letter-spacing:-.02em;max-width:13ch}
+  .cta h2 b{font-weight:800;display:block}
+  .btns{position:relative;display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+  .btn{font:700 13px/1 var(--disp);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;border-radius:999px;padding:20px 28px;background:var(--mint);color:#000;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .btn.ghost{background:none;color:#fff;border:1px solid rgba(255,255,255,.5)}
+  .btn:hover{transform:translateY(-2px)}
+  footer{padding:34px var(--pad) 44px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;font-size:14px;color:#bdbdbd}
+  footer img{height:15px;width:auto}
+  footer .pod{height:13px;width:auto;vertical-align:-1px;margin-right:8px;color:#fff}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#000;font:500 14px/1.3 var(--text);padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:99}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+</style>
+</head>
+<body>
+<div style="background:#17201B;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:9px 20px;position:relative;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;z-index:2147483000"><span style="display:inline-flex;align-items:center;gap:8px"><svg style="height:12px;width:auto;color:#fff" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg> Design idea by Pete Owen Design. Not the live Axicom website.</span><a href="../index.html" style="color:#fff;font-weight:700">Back to the start</a></div>
+
+<header class="top">
+  <a href="#top" aria-label="Axicom, home"><img src="files/logo_white.png" alt="Axicom" width="1623" height="219"></a>
+  <nav aria-label="Main">
+    <a href="#work">Our work</a><a href="#about">About us</a><a href="#services">Services</a><a href="#offices">Offices</a><a class="keep" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" data-p="pin">
+  <div class="stick">
+    <video src="files/hero.mp4" poster="files/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="shade"></div>
+    <div class="words">
+      <p class="disp big" aria-label="Futurists not followers"><span class="l1 bd">Futurists</span><span class="l2 lt">Not followers</span></p>
+      <p class="tri">Curious <span class="mint">/</span> Innovative <span class="mint">/</span> Experts</p>
+      <h1>Axicom is the <b>earned first, global tech communications agency</b> for tech brands and brands with a tech story.</h1>
+    </div>
+    <div class="cue"><i></i>Scroll</div>
+    <div class="wipe edge" aria-hidden="true"></div>
+    <div class="wipe sheet">
+      <p>You change the future. <b>We tell your story.</b></p>
+      <small>Non-conformists since 1994. Thirty years and counting of imagination, innovation and disruption.</small>
+    </div>
+  </div>
+</section>
+
+<section class="line" id="about" data-p>
+  <h2>We combine <b>hindsight with foresight</b> so you <b>communicate with impact.</b></h2>
+  <div class="rule"><i></i></div>
+  <div class="ticks"><span><b>1994</b>Hindsight</span><span><b>Today</b>Insight</span><span><b>Next</b>Foresight</span></div>
+  <div class="trio">
+    <div><h3>Hindsight and foresight</h3><p>A commitment to curiosity, with us since our first days in the industry 30 years ago, means we spot emerging trends and reveal the trendlines behind the hype.</p></div>
+    <div><h3>Prepare for the future</h3><p>How brands impact their audience is changing. Our bespoke tools and data-driven intelligence mean we know what works now and what will work next.</p></div>
+    <div><h3>Communicate with impact</h3><p>Our deep tech smarts combine with our global reach and hometown heart so you can impact business, people and society where it matters to you.</p></div>
+  </div>
+</section>
+
+<section class="work" id="work" data-p="pin" aria-label="Our impact on tomorrow's technology">
+  <div class="stick">
+    <div class="count">Our impact on tomorrow’s technology</div>
+    <div class="bar" aria-hidden="true"></div>
+    <article class="case" style="--i:0"><img src="files/case-kantar.jpg" alt="Kantar campaign artwork: a woman's face among purple flowers">
+      <div class="txt"><div><p class="who">Kantar / Enterprise</p><h3>Taking over the news agenda to drive six-figure wins</h3>
+        <div class="nums"><div><b>79</b>pieces of broadcast coverage, including BBC News, CNBC and Channel 4 News</div><div><b>1,235</b>press articles, including every UK national</div><div><b>2</b>new business wins</div></div></div>
+        <a class="go" href="#" data-nb>Read the story ↗</a></div></article>
+    <article class="case" style="--i:1"><img src="files/case-hmd.jpg" alt="Three Nokia phones in green, teal and pink">
+      <div class="txt"><div><p class="who">HMD Global / Lifestyle</p><h3>Bringing sustainable phone ownership to the masses</h3></div><a class="go" href="#" data-nb>Read the story ↗</a></div></article>
+    <article class="case" style="--i:2"><img src="files/case-ford.jpg" alt="A blue Ford Ranger Raptor outside a glass building">
+      <div class="txt"><div><p class="who">Ford / Transportation</p><h3>Far beyond the automotive sector</h3></div><a class="go" href="#" data-nb>Read the story ↗</a></div></article>
+    <article class="case" style="--i:3"><img src="files/case-sage.jpg" alt="Sage illustration: a figure climbing a green wave">
+      <div class="txt"><div><p class="who">Sage / Enterprise</p><h3>From trusted legacy to leading tech innovator</h3></div><a class="go" href="#" data-nb>Read the story ↗</a></div></article>
+    <article class="case" style="--i:4"><img src="files/case-equinix.jpg" alt="A blue-lit corridor in an Equinix data centre">
+      <div class="txt"><div><p class="who">Equinix / Enterprise</p><h3>Bringing purpose to brand socials through data and insights</h3></div><a class="go" href="#" data-nb>See all nine stories ↗</a></div></article>
+  </div>
+</section>
+
+<section class="serv" id="services" data-p>
+  <p class="eyebrow">Our services</p>
+  <ul>
+    <li style="--i:0">Earned media</li><li style="--i:1">Strategy and planning</li><li style="--i:2">Analyst relations</li><li style="--i:3">Thought leadership</li><li style="--i:4">Digital and social media marketing</li><li style="--i:5">Executive and employee advocacy</li><li style="--i:6">Content production</li><li style="--i:7">Research and insights</li><li style="--i:8">Influencer marketing</li>
+  </ul>
+  <div class="sectors" aria-label="Our sectors"><span>Enterprise</span><span>Security</span><span>Transportation</span><span>Lifestyle</span><span>Health</span><span>Energy</span></div>
+</section>
+
+<section class="cities" id="offices" data-p>
+  <p class="eyebrow">Fourteen offices. One team across the globe.</p>
+  <div class="row r1" aria-hidden="true"><span>San Francisco</span><span>Los Angeles</span><span>Austin</span><span>Chicago</span><span>New York</span><span>Mexico City</span><span>São Paulo</span></div>
+  <div class="row r2" aria-hidden="true"><span>London</span><span>Stockholm</span><span>Amsterdam</span><span>Paris</span><span>Munich</span><span>Milan</span><span>Madrid</span></div>
+  <p>San Francisco, Los Angeles, Austin, Chicago, New York, Mexico City, São Paulo (Ideal Axicom), London, Stockholm, Amsterdam, Paris, Munich, Milan and Madrid. Operating across borders since 1994.</p>
+</section>
+
+<section class="cta" id="contact" data-p>
+  <h2>Get in touch to <b>start a new future</b></h2>
+  <div class="btns"><a class="btn" href="#" data-nb>Talk to us about our services</a><a class="btn ghost" href="#" data-nb>Career opportunities</a></div>
+</section>
+
+</main>
+
+<footer>
+  <img src="files/logo_white.png" alt="Axicom" width="1623" height="219">
+  <span><svg class="pod" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg>Concept design by Pete Owen Design. Not the live Axicom website. Words, pictures and film are Axicom’s own, from axicom.com.</span>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+// One job: tell each section how far through the screen it is (0 to 1), eased, as --p. CSS does the rest.
+(() => {
+  const els = [...document.querySelectorAll('[data-p]')], now = new Map();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  let last = performance.now();
+  (function tick(ts = last) {
+    const vh = innerHeight, k = 1 - Math.exp(-(ts - last) / 110); last = ts; // time-based ease, so a slow frame catches up instead of lagging
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      const t = el.dataset.p === 'pin' ? clamp(-r.top / (r.height - vh)) : clamp((vh - r.top) / (vh + r.height));
+      const c = now.has(el) ? now.get(el) : t, n = still ? t : c + (t - c) * k;
+      if (Math.abs(n - c) > 1e-4 || !now.has(el)) el.style.setProperty('--p', n.toFixed(4));
+      now.set(el, n);
+    }
+    requestAnimationFrame(tick);
+  })();
+  // the header steps aside on the way down and returns on the way up
+  const top = document.querySelector('.top'); let y0 = scrollY;
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - y0) > 6) { top.classList.toggle('away', y > y0 && y > 300); y0 = y; } }, { passive: true });
+  const toast = document.getElementById('toast'); let h;
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-nb]')) return;
+    e.preventDefault(); toast.textContent = 'This page is not built in the concept yet.';
+    toast.classList.add('on'); clearTimeout(h); h = setTimeout(() => toast.classList.remove('on'), 2400);
+  });
+})();
+</script>
+</body>
+</html>

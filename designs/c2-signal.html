@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Axicom: Signal (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Lexend+Exa:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Axicom's own kit. Round two: seven pinned scenes. The words change in place while the dots re-form, so the two never collide. */
+  :root{--mint:#00F5BA;--blue:#1440E0;--violet:#7847F5;
+    --disp:"Termina",termina,"Lexend Exa",sans-serif;--text:"Freight Sans Pro",freight-sans-pro,"Figtree",system-ui,sans-serif;
+    --pad:clamp(20px,4vw,56px)}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#000;color:#fff;font:400 18px/1.5 var(--text);overflow-x:clip}
+  a{color:inherit}
+  h1,h2,h3,p,ul{margin:0}
+
+  /* atmosphere: three slow lights behind the dots, a vignette in front */
+  .haze{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .haze i{position:absolute;left:0;top:0;width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;border-radius:50%;will-change:transform,opacity}
+  .haze .v{background:radial-gradient(closest-side,rgba(120,71,245,.34),rgba(120,71,245,0))}
+  .haze .b{background:radial-gradient(closest-side,rgba(20,64,224,.36),rgba(20,64,224,0))}
+  .haze .m{background:radial-gradient(closest-side,rgba(0,245,186,.2),rgba(0,245,186,0));width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax}
+  .haze::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.72) 100%)}
+  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .src{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+  .top{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);padding-top:max(18px,env(safe-area-inset-top))}
+  .top img{height:18px;width:auto;display:block}
+  .top nav{display:flex;gap:26px;align-items:center;font:400 12px/1 var(--disp);text-transform:uppercase;letter-spacing:.1em}
+  .top nav a{text-decoration:none;padding:10px 0;background:linear-gradient(var(--mint),var(--mint)) 0 100%/0 1px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+  .top nav a:hover{background-size:100% 1px}
+  .bar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;background:var(--mint);transform-origin:0 50%;transform:scaleX(0)}
+  .rail{position:fixed;right:calc(var(--pad) - 8px);top:50%;transform:translateY(-50%);z-index:40;display:grid;gap:8px}
+  .rail a{width:22px;height:16px;display:grid;place-items:center}
+  .rail a::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .3s,transform .3s}
+  .rail a.on::before{background:var(--mint);transform:scale(1.6)}
+  .count{position:fixed;left:var(--pad);bottom:22px;z-index:40;font:300 12px/1 var(--disp);letter-spacing:.14em;color:#bdbdbd}
+  .count b{color:#fff;font-weight:700}
+
+  /* scenes: all fixed, one on top at a time; #run only supplies the scroll length */
+  .scene{position:fixed;inset:0;z-index:2;display:flex;align-items:center;padding:84px var(--pad) 64px;opacity:0;pointer-events:none;will-change:opacity,transform}
+  .scene.live{pointer-events:auto}
+  .scene>div{width:min(44vw,600px)}
+  .scene.end{justify-content:center;text-align:center;align-items:flex-end;padding-bottom:12vh}
+  .scene.end>div{width:min(900px,100%)}
+  .cap{font:400 12px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.14em;color:var(--mint);margin-bottom:20px;display:flex;gap:12px;align-items:center}
+  .cap::before{content:"";width:28px;height:1px;background:var(--mint);flex:none}
+  .end .cap{justify-content:center}
+  h1,h2{font-family:var(--disp);text-transform:uppercase;letter-spacing:-.025em;line-height:.96}
+  h1{font-size:clamp(33px,5.6vw,92px);font-weight:800}
+  h1 span{display:block;font-weight:300}
+  h2{font-size:clamp(24px,3.6vw,58px);font-weight:300}
+  h2 b{font-weight:800}
+  .lead{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:36ch;margin-top:22px;color:#e6e6e6}
+  .lead b{color:#fff}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .end .btns{justify-content:center}
+  .btn{font:700 12px/1 var(--disp);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;border-radius:999px;padding:18px 24px;background:var(--mint);color:#000;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+  .btn.ghost{background:rgba(0,0,0,.35);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(0,245,186,.45)}
+  .btn.ghost:hover{box-shadow:inset 0 0 0 1px #fff}
+  .rows{list-style:none;padding:0;margin-top:24px;border-top:1px solid rgba(255,255,255,.2)}
+  .rows li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2);display:grid;grid-template-columns:44px 1fr;gap:10px}
+  .rows i{font:300 14px/1.6 var(--disp);font-style:normal;color:var(--mint)}
+  .rows h3{font:700 14px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+  .rows p{font-size:16px;color:#d6d6d6}
+  .axis{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .axis span{font:400 11px/1 var(--disp);text-transform:uppercase;letter-spacing:.1em;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:11px 15px;background:rgba(0,0,0,.35)}
+  .axis span b{color:var(--mint);font-weight:700;margin-right:6px}
+  .work a{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;text-decoration:none;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.2);transition:padding .35s cubic-bezier(.2,.7,.2,1),color .3s}
+  .work a:first-of-type{border-top:1px solid rgba(255,255,255,.2);margin-top:24px}
+  .work a:hover{padding-left:12px;color:var(--mint)}
+  .work a b{font:700 clamp(14px,1.4vw,19px)/1.2 var(--disp);letter-spacing:-.01em}
+  .work a small{display:block;font:400 11px/1.3 var(--disp);text-transform:uppercase;letter-spacing:.12em;color:#bdbdbd;margin-bottom:5px}
+  .cities{columns:2;column-gap:26px;list-style:none;padding:0;margin-top:22px;font:400 12px/2.1 var(--disp);text-transform:uppercase;letter-spacing:.08em}
+  .cities li{break-inside:avoid;border-bottom:1px solid rgba(255,255,255,.16);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cue{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;font:400 10px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:#cfcfcf;display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .5s}
+  .cue i{width:1px;height:26px;background:linear-gradient(var(--mint),transparent)}
+
+  /* phone: the dots take the top of the screen, the words sit at the bottom, and long copy is cut back so nothing overlaps */
+  @media (max-width:820px){
+    .top nav a:not(.keep){display:none}
+    .rail,.count{display:none}
+    .scene{align-items:flex-end;padding:76px var(--pad) calc(54px + env(safe-area-inset-bottom))}
+    .scene>div{width:100%}
+    .scene.end{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+    .cap{margin-bottom:14px;font-size:11px}
+    .lead{margin-top:14px}
+    .btns{margin-top:20px}.btn{padding:16px 20px}
+    .rows{margin-top:16px}.rows li{padding:11px 0}.rows p{display:none}.rows h3{margin:0;line-height:1.6}
+    .axis{margin-top:16px}.axis span{padding:9px 12px}
+    .work a{padding:10px 0}.work a:first-of-type{margin-top:16px}.work a.more{display:none}
+    .cities{margin-top:14px;font-size:11px;line-height:1.95}
+    .cue{bottom:calc(12px + env(safe-area-inset-bottom))}.cue i{height:16px}
+  }
+  @media (max-width:820px) and (max-height:700px){.lead{font-size:16px}.work .lead{display:none}.cities{line-height:1.75}}
+
+  #run{position:relative;z-index:0}
+  footer{position:relative;z-index:5;background:#000;color:#bdbdbd;padding:34px var(--pad) 44px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;font-size:14px}
+  footer img{height:15px;width:auto}
+  footer .pod{height:13px;width:auto;vertical-align:-1px;margin-right:8px;color:#fff}
+  #toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);background:#fff;color:#000;font:500 14px/1.3 var(--text);padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:99;white-space:nowrap}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+</style>
+</head>
+<body>
+<div style="background:#17201B;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:9px 20px;position:relative;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;z-index:2147483000"><span style="display:inline-flex;align-items:center;gap:8px"><svg style="height:12px;width:auto;color:#fff" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg> Design idea by Pete Owen Design. Not the live Axicom website.</span><a href="../index.html" style="color:#fff;font-weight:700">Back to the start</a></div>
+
+<div class="haze" aria-hidden="true"><i class="v"></i><i class="b"></i><i class="m"></i></div>
+<canvas id="field" aria-hidden="true"></canvas>
+<!-- the real logo files: the dots are placed by reading these pictures -->
+<img class="src" id="srcA" src="files/a-mark-white.png" alt=""><img class="src" id="srcLogo" src="files/logo_white.png" alt="">
+<div class="bar" aria-hidden="true"></div>
+
+<header class="top">
+  <a href="#" data-go="0" aria-label="Axicom, home"><img src="files/logo_white.png" alt="Axicom" width="1623" height="219"></a>
+  <nav aria-label="Main"><a href="#" data-go="2">Intelligence</a><a href="#" data-go="4">Our work</a><a href="#" data-go="5">Offices</a><a class="keep" href="#" data-go="6">Contact</a></nav>
+</header>
+<nav class="rail" aria-label="Sections"></nav>
+<div class="count" aria-hidden="true"><b>01</b> / 07</div>
+<div class="cue" aria-hidden="true">Scroll<i></i></div>
+
+<main>
+  <section class="scene" data-shape="mark"><div>
+    <p class="cap">Curious / Innovative / Experts</p>
+    <h1>Futurists <span>not followers</span></h1>
+    <p class="lead">Axicom is the <b>earned first, global tech communications agency</b> for tech brands and brands with a tech story.</p>
+    <div class="btns"><a class="btn" href="#" data-go="4">Our work</a><a class="btn ghost" href="#" data-go="6">Start a new future</a></div>
+  </div></section>
+
+  <section class="scene" data-shape="year"><div>
+    <p class="cap">Non-conformists since 1994</p>
+    <h2>30 years and counting of <b>imagination, innovation and disruption.</b></h2>
+    <p class="lead">You change the future. <b>We tell your story.</b> We combine hindsight with foresight so you communicate with impact.</p>
+  </div></section>
+
+  <section class="scene" data-shape="noise"><div>
+    <p class="cap">Axicom Intelligence</p>
+    <h2>First, <b>the hype.</b></h2>
+    <p class="lead">An overwhelming amount of information from disparate sources, massive data sets and a constant stream of content.</p>
+    <ul class="rows">
+      <li><i>01</i><div><h3>Speed to insight</h3><p>The most comprehensive AI-enabled tool stack in the industry lets our Intelligence analysts uncover information and inform decision-making in real time.</p></div></li>
+      <li><i>02</i><div><h3>Scale of insight</h3><p>Historical moments, competitor perceptions, aspirational brands in other industries, and everything in between.</p></div></li>
+    </ul>
+  </div></section>
+
+  <section class="scene" data-shape="trend"><div>
+    <p class="cap">03 Sense-making</p>
+    <h2>Then, <b>the trendline behind it.</b></h2>
+    <p class="lead">The key to making sense of it all is to put it in the right context. Our Axis Framework filters data through four lenses to uncover actionable insights.</p>
+    <div class="axis"><span><b>A</b>Audience</span><span><b>B</b>Brand</span><span><b>C</b>Culture</span><span><b>T</b>Technology</span></div>
+  </div></section>
+
+  <section class="scene" data-shape="figure"><div class="work">
+    <p class="cap">Our impact on tomorrow’s technology</p>
+    <h2><b>1,235 press articles</b> for Kantar.</h2>
+    <p class="lead">Plus 79 pieces of broadcast coverage, including BBC News, CNBC and Channel 4 News, and 2 new business wins.</p>
+    <a href="#" data-nb><span><small>Kantar / Enterprise</small><b>Taking over the news agenda to drive six-figure wins</b></span><span>↗</span></a>
+    <a href="#" data-nb><span><small>HMD Global / Lifestyle</small><b>Bringing sustainable phone ownership to the masses</b></span><span>↗</span></a>
+    <a href="#" data-nb><span><small>Ford / Transportation</small><b>Far beyond the automotive sector</b></span><span>↗</span></a>
+    <a class="more" href="#" data-nb><span><small>Nine stories</small><b>See all our work</b></span><span>↗</span></a>
+  </div></section>
+
+  <section class="scene" data-shape="offices"><div>
+    <p class="cap">Our team across the globe</p>
+    <h2>Global reach and <b>hometown heart.</b></h2>
+    <p class="lead">Fourteen offices, each light placed where the office really is, around one heart. Operating across borders since 1994.</p>
+    <ul class="cities"><li>San Francisco</li><li>Los Angeles</li><li>Austin</li><li>Chicago</li><li>New York</li><li>Mexico City</li><li>São Paulo</li><li>London</li><li>Stockholm</li><li>Amsterdam</li><li>Paris</li><li>Munich</li><li>Milan</li><li>Madrid</li></ul>
+  </div></section>
+
+  <section class="scene end" data-shape="logo"><div>
+    <p class="cap">Contact</p>
+    <h2>Get in touch to <b>start a new future</b></h2>
+    <div class="btns"><a class="btn" href="#" data-nb>Talk to us about our services</a><a class="btn ghost" href="#" data-nb>Career opportunities</a></div>
+  </div></section>
+</main>
+<div id="run"></div>
+
+<footer>
+  <img src="files/logo_white.png" alt="Axicom" width="1623" height="219">
+  <span><svg class="pod" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg>Concept design by Pete Owen Design. Not the live Axicom website. Words are Axicom’s own, from axicom.com.</span>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+(async () => {
+  const cv = document.getElementById('field'), cx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scenes = [...document.querySelectorAll('.scene')], n = scenes.length;
+  const run = document.getElementById('run'), rail = document.querySelector('.rail'), bar = document.querySelector('.bar');
+  const count = document.querySelector('.count b'), cue = document.querySelector('.cue'), top = document.querySelector('.top');
+  const haze = [...document.querySelectorAll('.haze i')];
+  scenes.forEach((_, i) => rail.insertAdjacentHTML('beforeend', `<a href="#" data-go="${i}" aria-label="Scene ${i + 1} of ${n}"></a>`));
+  const rnd = (a = 1) => Math.random() * a, gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
+  const clamp = v => Math.min(1, Math.max(0, v)), smooth = t => t * t * (3 - 2 * t), step = (a, b, v) => smooth(clamp((v - a) / (b - a)));
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  // Soft glowing sprites, one per brand colour, drawn with light adding up where dots overlap.
+  const COLS = ['#7847F5', '#7847F5', '#7847F5', '#1440E0', '#4a6bff', '#00F5BA', '#ffffff'];
+  const sprite = c => { const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, '#fff'); r.addColorStop(.12, c); r.addColorStop(.3, c + '66'); r.addColorStop(1, c + '00'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return s; };
+  const SPR = COLS.map(sprite), MINT = sprite('#00F5BA');
+
+  let W, H, VH, L, N = 0, mobile, dpr, dots = [], dust = [], shapes = {}, boxes = [];
+  // how restless each shape is: the hype churns, the trendline is calm
+  const ENERGY = { mark: .12, year: .12, noise: 1, trend: .03, figure: .12, offices: .04, logo: .08 };
+  const HAZE = [[.7,.4,.2,.8,.9,.1,.25],[.75,.5,.3,.2,.5,.9,.2],[.6,.55,.85,.25,.1,.8,.5],[.3,.7,.7,.3,.85,.2,1],[.7,.45,.25,.75,.5,.6,.45],[.65,.35,.35,.7,.9,.5,.6],[.5,.3,.3,.6,.7,.6,.8]]; // per scene: violet x,y  blue x,y  mint x,y  mint strength
+
+  function sample(draw, aspect) {
+    const w = 360, h = Math.round(w / aspect), o = document.createElement('canvas'); o.width = w; o.height = h;
+    const c = o.getContext('2d', { willReadFrequently: true }); draw(c, w, h);
+    const d = c.getImageData(0, 0, w, h).data, on = [];
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 90) on.push([x / w, y / h]);
+    return Array.from({ length: N }, () => { const p = on[(rnd(on.length)) | 0] || [.5, .5]; return [p[0] + rnd(.004), p[1] + rnd(.004), aspect]; });
+  }
+  const image = img => sample((c, w, h) => c.drawImage(img, 0, 0, w, h), img.naturalWidth / img.naturalHeight);
+  const word = (t, aspect) => sample((c, w, h) => { c.font = `800 ${h * .86}px "Lexend Exa", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText(t, w / 2, h * .54, w * .98); }, aspect);
+  const OFFICES = [[37.77,-122.42],[34.05,-118.24],[30.27,-97.74],[19.43,-99.13],[41.88,-87.63],[40.71,-74.01],[-23.55,-46.63],[40.42,-3.7],[51.51,-.13],[48.86,2.35],[52.37,4.9],[45.46,9.19],[48.14,11.58],[59.33,18.07]]; // west to east
+  // The offices scene is a turning globe: dots on its lines of latitude and longitude, a heart of dots at the centre.
+  const RAD = Math.PI / 180, TILT = .38; let globe = [], front = new Float32Array(0), l0 = -50 * RAD;
+  const proj = (la, lo) => { const c = Math.cos(la), x = c * Math.sin(lo - l0), y = Math.sin(la), z = c * Math.cos(lo - l0);
+    return [x, y * Math.cos(TILT) - z * Math.sin(TILT), y * Math.sin(TILT) + z * Math.cos(TILT)]; };
+  // shortcut: continents are rough hand-drawn outlines [lon, lat], enough for a field of dots; swap in a real map file if the coastlines ever need to be exact
+  const LAND = [
+    [[-168,66],[-157,71],[-128,70],[-110,68],[-95,72],[-82,70],[-78,62],[-64,60],[-56,52],[-66,45],[-70,42],[-75,36],[-81,31],[-80,25],[-84,30],[-90,29],[-97,26],[-97,20],[-90,18],[-87,21],[-87,16],[-83,10],[-78,8],[-83,8],[-92,15],[-105,20],[-110,24],[-115,31],[-121,35],[-124,42],[-124,48],[-135,58],[-150,60],[-158,57],[-165,61]],
+    [[-55,60],[-43,60],[-22,70],[-20,80],[-45,83],[-68,79],[-55,70]],
+    [[-78,8],[-72,12],[-62,10],[-52,5],[-50,0],[-36,-6],[-39,-15],[-42,-23],[-48,-27],[-54,-34],[-58,-38],[-65,-42],[-68,-53],[-73,-52],[-73,-40],[-71,-30],[-70,-18],[-76,-13],[-81,-5],[-80,1]],
+    [[-9,37],[-9,43],[-1,44],[-4,48],[2,51],[8,54],[8,57],[12,56],[5,59],[6,62],[14,68],[25,71],[40,67],[60,69],[60,55],[50,46],[40,46],[40,41],[28,41],[23,37],[20,40],[14,45],[18,40],[15,38],[12,44],[3,43],[0,39],[-5,36]],
+    [[-5,50],[1,51],[0,54],[-2,58],[-6,57],[-3,54],[-5,52]],
+    [[-17,15],[-16,22],[-10,29],[-6,35],[10,37],[20,32],[32,31],[35,24],[43,12],[51,12],[42,-1],[40,-10],[40,-16],[35,-24],[30,-31],[20,-35],[17,-29],[12,-17],[13,-5],[9,4],[-5,5],[-12,7]],
+    [[28,41],[40,41],[40,46],[50,46],[60,55],[60,69],[80,72],[80,8],[73,18],[67,25],[57,26],[52,29],[48,30],[56,24],[59,22],[52,16],[44,13],[35,28],[36,36],[28,37]]];
+  const inside = (pg, x, y) => { let c = false; for (let i = 0, j = pg.length - 1; i < pg.length; j = i++) { const a = pg[i], b = pg[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  console.assert(inside(LAND[0], -100, 40) && !inside(LAND[0], -40, 40), 'land test');
+  const isHeart = i => i % 3 === 0;
+  function turn(ts) { // gentle sway between the Americas and Europe, so every office comes round to the front
+    l0 = (-50 + (still ? 0 : Math.sin(ts / 5600) * 42)) * RAD; const beat = still ? 1 : 1 + .07 * (.5 + .5 * Math.sin(ts / 700)), O = shapes.offices;
+    for (let i = 0; i < N; i++) { const g = globe[i];
+      if (isHeart(i)) { O[i][0] = .5 + g[0] * beat; O[i][1] = .52 + g[1] * beat; front[i] = 1; }
+      else { const q = proj(g[0], g[1]); O[i][0] = .5 + q[0] * .5; O[i][1] = .5 - q[1] * .5; front[i] = q[2] > 0 ? 1 : .18; } }
+  }
+  const trendY = u => .82 - .62 * Math.pow(u, 1.7);
+  function build() {
+    shapes = { mark: image(srcA), logo: image(srcLogo), year: word('1994', 2.6), figure: word('1,235', 2.9),
+      noise: Array.from({ length: N }, () => { const u = rnd(); return [u, trendY(u) + gauss() * .36, 1.5]; }),
+      trend: Array.from({ length: N }, () => { const u = rnd(); return [u, trendY(u) + gauss() * .01, 1.5]; }),
+      offices: Array.from({ length: N }, () => [.5, .5, 1]) };
+    globe = Array.from({ length: N }, (_, i) => { if (isHeart(i)) { const t = rnd(6.283), q = (rnd() < .85 ? 1 - rnd(.06) : Math.sqrt(rnd())) * .2 / 17; // mostly on the outline, so it reads as a heart
+        return [16 * Math.pow(Math.sin(t), 3) * q, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * q]; }
+      for (;;) { const la = Math.asin(rnd(2) - 1) / RAD, lo = rnd(260) - 180; if (LAND.some(pg => inside(pg, lo, la))) return [la * RAD, lo * RAD]; } }); // only the half of the world that ever turns to face us
+    front = new Float32Array(N); turn(0);
+  }
+  // Each scene's dots get the space its words leave free: beside them on a wide screen, above them on a phone.
+  function layout() {
+    boxes = scenes.map(s => { const r = s.firstElementChild.getBoundingClientRect(), o = s.offsetTop, tall = mobile || s.classList.contains('end');
+      const y0 = mobile ? 66 : 84, cy = r.top - (s.getBoundingClientRect().top - o);
+      return tall ? { x: W * (mobile ? .09 : .14), w: W * (mobile ? .82 : .72), y: y0, h: Math.max(90, cy - y0 - (mobile ? 22 : 50)) }
+                  : { x: W * .5, w: W * .43, y: H * .15, h: H * .7 }; });
+  }
+  function place(i, p) { const b = boxes[i], a = p[2], w = Math.min(b.w, b.h * a), h = w / a; return [b.x + (b.w - w) / 2 + p[0] * w, b.y + (b.h - h) / 2 + p[1] * h]; }
+  function size() {
+    const w = innerWidth, first = !W, wide = w !== W;
+    dpr = Math.min(2, devicePixelRatio || 1); W = w; H = innerHeight; mobile = W < 820;
+    if (first || wide) { VH = H; L = VH * (mobile ? 1.25 : 1.5); run.style.height = ((n - 1) * L + VH * 1.12) + 'px'; } // only on a width change, so the phone's address bar sliding away does not shift the scenes
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const want = mobile ? 1000 : 1900;
+    if (want !== N) { N = want; build(); }
+    layout();
+    if (dots.length !== N) {
+      dots = Array.from({ length: N }, (_, i) => { const q = place(0, shapes.mark[i]), z = .45 + rnd(.55);
+        return { x: q[0] + gauss() * 260, y: q[1] + gauss() * 260, ox: 0, oy: 0, s: SPR[i % SPR.length], z, r: (mobile ? 4.2 : 5.4) * (.6 + rnd(.9)) * z, d: rnd(.4), ph: rnd(6.283), sp: .6 + rnd(.8), curl: gauss() }; });
+      dust = Array.from({ length: mobile ? 70 : 160 }, () => ({ x: rnd(), y: rnd(), z: .2 + rnd(.6), s: SPR[(rnd(5)) | 0] }));
+    }
+  }
+  await Promise.all([document.fonts.load('800 60px "Lexend Exa"'), ...[srcA, srcLogo].map(i => i.decode().catch(() => {}))]);
+  size(); addEventListener('resize', size); document.fonts.ready.then(layout);
+
+  let mx = -9999, my = -9999, lx = .5, ly = .5; const ripples = [];
+  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { mx = e.clientX; my = e.clientY; } lx = e.clientX / W; ly = e.clientY / H; });
+  addEventListener('pointerdown', e => { ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() }); if (ripples.length > 4) ripples.shift(); });
+  document.addEventListener('pointerleave', () => { mx = my = -9999; });
+
+  // Nav and rail jump to a scene; the copied-in "design idea" bar, if present, pushes the header down until it scrolls away.
+  document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); scrollTo({ top: a.dataset.go * L + 1, behavior: still ? 'auto' : 'smooth' }); });
+  const note = document.body.firstElementChild, noteH = note && note.tagName === 'DIV' && !note.className ? note.offsetHeight : 0;
+
+  let last = performance.now(), u = null, px = .5, py = .5, born = last;
+  (function tick(ts = last) {
+    const dt = Math.min(64, ts - last); last = ts; const k = still ? 1 : 1 - Math.exp(-dt / 140);
+    const target = clamp(scrollY / ((n - 1) * L)) * (n - 1);
+    u = u === null ? target : u + (target - u) * k;
+    const i0 = Math.min(n - 1, Math.floor(u)), i1 = Math.min(n - 1, i0 + 1), fr = u - i0, t = step(.42, .96, fr); // hold the shape, then morph
+    const n0 = scenes[i0].dataset.shape, n1 = scenes[i1].dataset.shape, A = shapes[n0], B = shapes[n1];
+    px += (lx - px) * k * .5; py += (ly - py) * k * .5;
+
+    // words: each scene fades up into place, holds, and lifts away, all on the scroll
+    scenes.forEach((s, i) => { const l = u - i, o = (i ? step(-.42, -.08, l) : 1) * (i < n - 1 ? 1 - step(.38, .62, l) : 1);
+      s.style.opacity = o.toFixed(3); s.style.transform = `translate3d(0,${(-l * 46).toFixed(1)}px,0)`; s.classList.toggle('live', o > .6); s.inert = o < .6; });
+    const cur = Math.round(u);
+    [...rail.children].forEach((a, i) => a.classList.toggle('on', i === cur));
+    count.textContent = String(cur + 1).padStart(2, '0'); bar.style.transform = `scaleX(${(u / (n - 1)).toFixed(4)})`;
+    cue.style.opacity = u > .15 ? 0 : 1; if (noteH) top.style.top = Math.max(0, noteH - scrollY) + 'px';
+    const hz = HAZE[i0].map((v, j) => mix(v, HAZE[i1][j], t));
+    haze[0].style.transform = `translate3d(${(hz[0] + (px - .5) * .06) * W}px,${hz[1] * H}px,0)`;
+    haze[1].style.transform = `translate3d(${(hz[2] - (px - .5) * .08) * W}px,${hz[3] * H}px,0)`;
+    haze[2].style.transform = `translate3d(${hz[4] * W}px,${(hz[5] + (py - .5) * .06) * H}px,0)`; haze[2].style.opacity = hz[6];
+
+    // canvas: fade the last frame instead of wiping it, so moving dots leave a short trail
+    if (still) cx.clearRect(0, 0, W, H); else { cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0,0,0,.34)'; cx.fillRect(0, 0, W, H); }
+    cx.globalCompositeOperation = 'lighter';
+    const sy = scrollY;
+    cx.globalAlpha = .5;
+    for (const p of dust) { // far-off dust drifts and slides past more slowly than the page, for depth
+      const y = (((p.y * H - sy * .05 * p.z - ts * .004 * p.z) % H) + H) % H, x = p.x * W + (px - .5) * -40 * p.z, r = 3 + p.z * 5;
+      cx.drawImage(p.s, x - r, y - r, r * 2, r * 2); }
+    const energy = mix(ENERGY[n0], ENERGY[n1], t) + Math.sin(Math.PI * t) * .5, wake = step(0, 1600, ts - born);
+    const wTrend = n0 === 'trend' ? 1 - t : n1 === 'trend' ? t : 0, wOff = n0 === 'offices' ? 1 - t : n1 === 'offices' ? t : 0;
+    const pulse = (ts / 2600) % 1.3 - .15, iT = n0 === 'trend' ? i0 : i1, iO = n0 === 'offices' ? i0 : i1;
+    if (wOff > 0) turn(ts);
+    for (let i = 0; i < N; i++) {
+      const d = dots[i], tt = smooth(clamp((t - d.d * .6) / .64)), a = place(i0, A[i]), b = place(i1, B[i]);
+      const vx = b[0] - a[0], vy = b[1] - a[1], arc = Math.sin(Math.PI * tt) * .22 * d.curl; // dots swing round in an arc rather than a straight line
+      let tx = a[0] + vx * tt - vy * arc + (px - .5) * (d.z - .7) * -70, ty = a[1] + vy * tt + vx * arc + (py - .5) * (d.z - .7) * -40;
+      if (!still) { const e = 2 + energy * 20; tx += Math.sin(ts * .0011 * d.sp + d.ph) * e; ty += Math.cos(ts * .0013 * d.sp + d.ph * 1.7) * e; }
+      let ax = 0, ay = 0;
+      if (!still) {
+        const dx = d.x - mx, dy = d.y - my, q = dx * dx + dy * dy, R = 140;
+        if (q < R * R) { const m = Math.sqrt(q) || 1, s = 1 - m / R; ax = dx / m * s * s * 54; ay = dy / m * s * s * 54; }
+        for (const rp of ripples) { const age = (ts - rp.t) / 1400; if (age >= 1) continue; // a tap sends one soft ring outwards
+          const ex = d.x - rp.x, ey = d.y - rp.y, m = Math.sqrt(ex * ex + ey * ey) || 1, g = (m - age * 520) / 70, f = Math.exp(-g * g) * (1 - age) * 30; ax += ex / m * f; ay += ey / m * f; }
+      }
+      d.ox += (ax - d.ox) * k; d.oy += (ay - d.oy) * k;
+      const kk = still ? 1 : Math.min(1, k * (.5 + wake * 1.1)); d.x += (tx - d.x) * kk; d.y += (ty - d.y) * kk;
+      let r = d.r, s = d.s, al = .35 + d.z * .65;
+      if (wTrend > .05) { const g = (shapes.trend[i][0] - pulse) / .05, bst = Math.exp(-g * g) * wTrend; if (bst > .05) { r *= 1 + bst * 2.2; s = MINT; al = 1; } }
+      if (wOff > .05) { al *= mix(1, front[i], wOff); r *= mix(1, isHeart(i) ? .55 : .75, wOff); // finer dots, so the globe's lines and the heart stay crisp
+        if (isHeart(i) && wOff > .5) { s = MINT; al = 1; } }
+      cx.globalAlpha = al; cx.drawImage(s, d.x + d.ox - r, d.y + d.oy - r, r * 2, r * 2);
+    }
+    if (wOff > .05) { // sea dots, and a light on each office that is facing us
+      const c = place(iO, [.5, .5, 1]), R = place(iO, [1, .5, 1])[0] - c[0];
+      for (let i = 0; i < 260; i++) { // no drawn lines: a sprinkle of small, evenly spread dots over the seas gives the roundness
+        const q = proj(Math.asin(1 - 2 * (i + .5) / 260), i * 2.39996 - Math.PI); if (q[2] <= 0) continue;
+        cx.globalAlpha = wOff * (.3 + .6 * q[2]); cx.drawImage(SPR[4], c[0] + q[0] * R - 4.5, c[1] - q[1] * R - 4.5, 9, 9); }
+      const pts = OFFICES.map(o => { const q = proj(o[0] * RAD, o[1] * RAD); return [c[0] + q[0] * R, c[1] - q[1] * R, q[2]]; });
+      pts.forEach((p, i) => { if (p[2] <= 0) return; const r = (mobile ? 9 : 12) * (1 + (still ? 0 : .25 * Math.sin(ts / 600 + i)));
+        cx.globalAlpha = wOff * Math.min(1, p[2] * 4); cx.drawImage(MINT, p[0] - r, p[1] - r, r * 2, r * 2); cx.drawImage(SPR[6], p[0] - r * .5, p[1] - r * .5, r, r); });
+    }
+    if (mx > -999 && !still) { cx.globalAlpha = .1; cx.drawImage(SPR[0], mx - 150, my - 150, 300, 300); }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  })();
+
+  const toast = document.getElementById('toast'); let h;
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-nb]')) return;
+    e.preventDefault(); toast.textContent = 'This page is not built in the concept yet.';
+    toast.classList.add('on'); clearTimeout(h); h = setTimeout(() => toast.classList.remove('on'), 2400);
+  });
+})();
+</script>
+</body>
+</html>
